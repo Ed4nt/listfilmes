@@ -56,28 +56,6 @@ class _MyCustomFormState extends State<MyCustomForm> {
       ),
     );
   }
-
-
-/*
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget> [
-        Padding(
-          padding: EdgeInsetsGeometry.all(8),
-          child: TextFormField(
-            decoration: const InputDecoration(
-              border: OutlineInputBorder(),
-              labelText: 'Buscar',
-            ),
-            controller: buscarFilmeController,
-          )
-        ),
-      ],
-    );
-  }
-  */
 }
 
 class GridDeBusca extends StatelessWidget {
@@ -89,6 +67,15 @@ class GridDeBusca extends StatelessWidget {
       child: GridView.count(
         crossAxisCount: 2,
         children: [
+          Column(
+            children: [
+              Expanded(
+                flex: 10,
+                child: Image.asset('images/poster_odisseia.jpeg')
+              ),
+              Text('ODISSEIA')
+            ],
+          ),
           Center(
             child: Text('Item 0'),
           ),
