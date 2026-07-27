@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-//import 'package:listfilmes/';
 
 class MyCustomForm extends StatefulWidget {
   const MyCustomForm({super.key});
@@ -21,6 +20,47 @@ class _MyCustomFormState extends State<MyCustomForm> {
 
   @override
   Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: TextFormField(
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                      labelText: 'Buscar',
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(4),
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(60, 60)
+              ), 
+              onPressed: () {
+                //TO-DO Implementar lógica do botão
+              },
+              child: Icon(Icons.search)
+            )
+          )
+        ],
+      ),
+    );
+  }
+
+
+/*
+  @override
+  Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget> [
@@ -37,6 +77,7 @@ class _MyCustomFormState extends State<MyCustomForm> {
       ],
     );
   }
+  */
 }
 
 class GridDeBusca extends StatelessWidget {
