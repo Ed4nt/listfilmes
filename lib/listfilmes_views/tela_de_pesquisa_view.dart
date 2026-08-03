@@ -71,7 +71,7 @@ class GridDeBusca extends StatelessWidget {
             children: [
               Expanded(
                 flex: 10,
-                child: Image.asset('images/poster_odisseia.jpeg')
+                child: Image.asset('assets/images/poster_odisseia.jpeg')
               ),
               Text('ODISSEIA')
             ],

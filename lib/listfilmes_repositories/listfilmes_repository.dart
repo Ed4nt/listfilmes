@@ -1,13 +1,18 @@
-import 'dart:convert';
-import 'package:listfilmes/listfilmes_models/lista_filmes_model.dart';
+import 'package:listfilmes/listfilmes_models/auth_model.dart';
 import 'package:dio/dio.dart';
 
-final dio = Dio();
+import 'package:listfilmes/listfilmes_services/auth_service.dart';
 
-Future<ListaFilmesModel> pegaFilmes(String filme) async {
-  String uri = 'teste';
-  Response response = await dio.get(uri);
-  Map json = jsonDecode(response.data);
-  ListaFilmesModel listaFilmes = ListaFilmesModel.fromjson(json);
-  return listaFilmes;
+final dio = Dio(options);
+
+Future<GuestSessionModel> createGuestSession() async {
+  try {
+    Response response = await dio.get('/authentication/guest_session/new');
+    Map<String, dynamic> json = response.data;
+    GuestSessionModel guestSessionModel = GuestSessionModel.fromJson(json);
+    return guestSessionModel;
+  } catch (e) {
+    throw Exception('Falha ao criar sessão de convidado: $e');
+  }
+  
 }
