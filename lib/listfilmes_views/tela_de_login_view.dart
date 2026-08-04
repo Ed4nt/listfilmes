@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:listfilmes/listfilmes_repositories/listfilmes_repository.dart';
+import 'package:listfilmes/listfilmes_repositories/create_guest_session_repository.dart';
 import 'package:listfilmes/listfilmes_views/my_home_page_view.dart';
 
 class TelaDeLogin extends StatefulWidget {
@@ -20,7 +20,7 @@ class _TelaDeLogin extends State<TelaDeLogin> {
               // TODO: Ajustar herotag
               child: Icon(Icons.login),
               onPressed: () {
-                createGuestSession();
+                // createGuestSession();
                 Navigator.push(
                   context,
                   MaterialPageRoute(
