@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:listfilmes/listfilmes_repositories/search_films_repository.dart';
+import 'package:listfilmes/listfilmes_services/search_films_service.dart';
 
 class MyCustomForm extends StatefulWidget {
   const MyCustomForm({super.key});
@@ -9,11 +9,11 @@ class MyCustomForm extends StatefulWidget {
 
 }
 
+
 class _MyCustomFormState extends State<MyCustomForm> {
 
-  final TextEditingController buscarFilmeController = TextEditingController();
-  
-  
+  final buscarFilmeController = TextEditingController();
+
   @override
   void dispose() {
     buscarFilmeController.dispose();
@@ -61,8 +61,41 @@ class _MyCustomFormState extends State<MyCustomForm> {
   }
 }
 
+class FavoriteWidget extends StatefulWidget {
+  const FavoriteWidget({super.key});
+
+  @override
+  State<StatefulWidget> createState() => _FavoriteWidget();
+}
+
+class _FavoriteWidget extends State<FavoriteWidget> {
+  bool _isFavorited = false;
+
+  bool favoritar() {
+    if(_isFavorited == true) {
+      return _isFavorited = false;
+    } else {
+      return _isFavorited = true;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        (_isFavorited
+        ? const Icon(Icons.star, color: Colors.deepOrange,)
+        : const Icon(Icons.star_border, color: Colors.deepOrange,)
+        )
+      ],
+    );
+  }
+}
 class GridDeBusca extends StatelessWidget {
   const GridDeBusca({super.key});
+
+  final isFavorited = false;
 
   @override
   Widget build(BuildContext context) {
@@ -75,12 +108,23 @@ class GridDeBusca extends StatelessWidget {
           mainAxisSpacing: 0,
         ),
         itemBuilder: (context, index) {
-          return Container(
-            color: Colors.blue,
-            child: Center(
-              child: Text(
-                'Item $index',
-                style: TextStyle(color: Colors.white, fontSize: 20),
+          return GestureDetector(
+            onDoubleTap: () {
+              final snackBar = SnackBar(content: Text('Adicionado Item $index aos Favoritos'));
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+            },
+            child: Container(
+              color: Colors.blue,
+              child: Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Item $index',
+                      style: TextStyle(color: Colors.white, fontSize: 20),
+                    ),
+                  ]
+                )
               ),
             ),
           );

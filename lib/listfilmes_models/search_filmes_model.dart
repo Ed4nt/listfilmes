@@ -1,6 +1,6 @@
 class SearchFilmesModel {
   int? page;
-  Map? results;
+  List<Map<String, dynamic>>? results;
   int? totalPages;
   int? totalResults;
 

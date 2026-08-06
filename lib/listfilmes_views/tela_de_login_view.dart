@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:listfilmes/listfilmes_repositories/create_guest_session_repository.dart';
 import 'package:listfilmes/listfilmes_views/my_home_page_view.dart';
 
 class TelaDeLogin extends StatefulWidget {

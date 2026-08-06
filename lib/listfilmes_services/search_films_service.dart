@@ -8,7 +8,6 @@ String language = 'pt-BR';
 int page = 1;
 
 
-
 Future<SearchFilmesModel> searchFilmes(String query) async {
   try {
     Response response = await _dio.get('/search/movie?query=$query&language=$language&page=$page');
